@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Talking Ad Generator</title>
+</head>
+<body>
+  <h1>Generate Talking Ad</h1>
+  <form id="uploadForm" enctype="multipart/form-data">
+    <input type="file" name="image" required><br>
+    <textarea name="script" placeholder="Enter your ad script" required></textarea><br>
+    <button type="submit">Generate</button>
+  </form>
+  <video id="resultVideo" controls style="display:none;width:400px;"></video>
+
+  <script>
+    const form = document.getElementById('uploadForm');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
+      const res = await fetch('/generate', { method: 'POST', body: formData });
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const video = document.getElementById('resultVideo');
+      video.src = url;
+      video.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
